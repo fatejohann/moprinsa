@@ -119,6 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lightboxCaption = lightbox.querySelector('.lightbox-caption');
     const galleryItems    = Array.from(document.querySelectorAll('.gallery-item[data-img]'));
     let currentIndex = 0;
+    let lastFocusedItem = null;
 
     function openLightbox(index) {
       currentIndex = index;
@@ -126,17 +127,32 @@ document.addEventListener('DOMContentLoaded', () => {
       lightboxImg.src = item.dataset.img;
       lightboxImg.alt = item.dataset.title || '';
       if (lightboxCaption) lightboxCaption.textContent = item.dataset.title || '';
+      const wasOpen = lightbox.classList.contains('open');
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
+      if (!wasOpen) {
+        lastFocusedItem = document.activeElement;
+        lightbox.querySelector('.lightbox-close')?.focus();
+      }
     }
 
     function closeLightbox() {
       lightbox.classList.remove('open');
       document.body.style.overflow = '';
       lightboxImg.src = '';
+      lastFocusedItem?.focus();
+      lastFocusedItem = null;
     }
 
-    galleryItems.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
+    galleryItems.forEach((item, i) => {
+      item.addEventListener('click', () => openLightbox(i));
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(i);
+        }
+      });
+    });
 
     lightbox.querySelector('.lightbox-close')?.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
@@ -146,6 +162,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape')     closeLightbox();
       if (e.key === 'ArrowRight') openLightbox((currentIndex + 1) % galleryItems.length);
       if (e.key === 'ArrowLeft')  openLightbox((currentIndex - 1 + galleryItems.length) % galleryItems.length);
+      if (e.key === 'Tab') {
+        // Mantener el foco dentro del visor mientras está abierto
+        const focusables = lightbox.querySelectorAll('button');
+        const first = focusables[0];
+        const last  = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     lightbox.querySelector('.lightbox-prev')?.addEventListener('click', () => {
@@ -163,8 +192,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (filterBtns.length && galleryGrid) {
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         const filter = btn.dataset.filter;
         galleryGrid.querySelectorAll('.gallery-item').forEach(item => {
           const match = filter === 'all' || item.dataset.cat === filter;
@@ -179,9 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
 
       const formData = new FormData(contactForm);
       const subject  = encodeURIComponent('Solicitud de presupuesto — Moprinsa');
@@ -192,9 +222,26 @@ document.addEventListener('DOMContentLoaded', () => {
         `Servicio: ${formData.get('service')}\n\n` +
         `Mensaje:\n${formData.get('message')}`
       );
+
+      // El mailto depende de que el usuario tenga un cliente de correo
+      // configurado; siempre se muestra la alternativa de WhatsApp.
       window.location.href = `mailto:mop.ventas2@gmail.com?subject=${subject}&body=${body}`;
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar mensaje';
+
+      let status = contactForm.querySelector('.form-status');
+      if (!status) {
+        status = document.createElement('div');
+        status.className = 'form-status';
+        status.setAttribute('role', 'status');
+        contactForm.appendChild(status);
+      }
+      const waText = encodeURIComponent(
+        `Hola, soy ${formData.get('name')}. Servicio de interés: ${formData.get('service') || 'por definir'}. ${formData.get('message')}`
+      );
+      status.innerHTML =
+        '<p><i class="fas fa-check-circle"></i> Se abrió su aplicación de correo con el mensaje listo para enviar.</p>' +
+        '<p>¿No se abrió nada? Escríbanos directo por WhatsApp:</p>' +
+        `<a href="https://wa.me/50377481970?text=${waText}" class="btn btn-whatsapp" target="_blank" rel="noopener">` +
+        '<i class="fab fa-whatsapp"></i> Enviar por WhatsApp</a>';
     });
   }
 

@@ -5,13 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Montaje industrial profesional — MOPRINSA. Estructuras y equipos industriales en El Salvador.">
   <title>Montaje Industrial — MOPRINSA</title>
+  <link rel="canonical" href="https://moprinsa.com/servicios/montaje.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="MOPRINSA">
+  <meta property="og:locale"      content="es_SV">
+  <meta property="og:url"         content="https://moprinsa.com/servicios/montaje.html">
+  <meta property="og:title"       content="Montaje Industrial — MOPRINSA">
+  <meta property="og:description" content="Montaje industrial profesional — MOPRINSA. Estructuras y equipos industriales en El Salvador.">
+  <meta property="og:image"       content="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80">
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Montaje Industrial — MOPRINSA">
+  <meta name="twitter:description" content="Montaje industrial profesional — MOPRINSA. Estructuras y equipos industriales en El Salvador.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/solid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/brands.min.css">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -19,35 +38,35 @@
         <img src="https://moprinsa.com/wp-content/uploads/2016/05/logo.fw_.png" alt="Moprinsa" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
         <span style="display:none;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.3rem;color:#f5a623;">MOPRINSA</span>
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Navegación principal">
         <a href="../index.html">Inicio</a>
         <a href="../quienes-somos.html">Quiénes Somos</a>
         <div class="nav-dropdown">
-          <button class="dropdown-toggle">Servicios <i class="fas fa-chevron-down" style="font-size:.65rem"></i></button>
+          <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Servicios <i class="fas fa-chevron-down" style="font-size:.65rem"></i></button>
           <div class="dropdown-menu">
             <span class="dropdown-section-title">Área Industrial</span>
-            <a href="industrial.html"><i class="fas fa-industry"></i> Industrial (overview)</a>
+            <a href="industrial.html"><i class="fas fa-industry"></i> Industrial</a>
             <a href="fabricacion.html"><i class="fas fa-cogs"></i> Fabricación</a>
             <a href="montaje.html"><i class="fas fa-hard-hat"></i> Montaje</a>
             <a href="mantenimientos.html"><i class="fas fa-wrench"></i> Mantenimientos</a>
             <div class="dropdown-divider"></div>
             <span class="dropdown-section-title">Área Comercial</span>
-            <a href="comercial.html"><i class="fas fa-store"></i> Comercial (overview)</a>
+            <a href="comercial.html"><i class="fas fa-store"></i> Comercial</a>
             <a href="mobiliario.html"><i class="fas fa-chair"></i> Mobiliario</a>
             <a href="accesorios.html"><i class="fas fa-tools"></i> Accesorios</a>
           </div>
         </div>
         <a href="../proyectos.html">Proyectos</a>
-        <a href="../contacto.html">Contáctanos</a>
+        <a href="../contacto.html">Contáctenos</a>
       </nav>
       <div class="header-cta">
         <a href="https://wa.me/50377481970" class="btn btn-whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
       </div>
-      <button class="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+      <button class="hamburger" aria-label="Menú" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <nav class="mobile-nav">
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" aria-hidden="true">
     <a href="../index.html">Inicio</a>
     <a href="../quienes-somos.html">Quiénes Somos</a>
     <span class="mobile-section-title">Área Industrial</span>
@@ -60,13 +79,13 @@
     <a href="mobiliario.html" class="sub-link"><i class="fas fa-chair"></i> Mobiliario</a>
     <a href="accesorios.html" class="sub-link"><i class="fas fa-tools"></i> Accesorios</a>
     <a href="../proyectos.html">Proyectos</a>
-    <a href="../contacto.html">Contáctanos</a>
+    <a href="../contacto.html">Contáctenos</a>
     <div style="margin-top:24px">
       <a href="https://wa.me/50377481970" class="btn btn-whatsapp" target="_blank" rel="noopener" style="width:100%;justify-content:center"><i class="fab fa-whatsapp"></i> Escribir por WhatsApp</a>
     </div>
   </nav>
 
-  <section class="page-hero">
+  <section class="page-hero" id="main-content">
     <div class="container page-hero-content">
       <div class="breadcrumb">
         <a href="../index.html">Inicio</a>
@@ -139,7 +158,7 @@
       <div class="contact-strip-inner">
         <div><h2>¿Necesita un servicio de montaje?</h2><p>Contáctenos y coordinamos una visita técnica sin costo.</p></div>
         <div class="contact-info-items">
-          <div class="contact-info-item"><i class="fas fa-phone"></i><a href="tel:77481970" style="color:inherit">7748 1970</a></div>
+          <div class="contact-info-item"><i class="fas fa-phone"></i><a href="tel:+50377481970" style="color:inherit">7748 1970</a></div>
           <a href="https://wa.me/50377481970" class="btn btn-whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Escribir por WhatsApp</a>
         </div>
       </div>
@@ -151,7 +170,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="https://moprinsa.com/wp-content/uploads/2016/05/logo.fw_.png" alt="Moprinsa" onerror="this.style.display='none'">
-          <p>Montajes Profesionales Industriales S.A. de C.V. — Más de 25 años brindando soluciones metalmecánicas de calidad en El Salvador.</p>
+          <p>MOPRINSA S.A. de C.V. — Montajes Profesionales Industriales. Más de 25 años fabricando soluciones en metal para la industria salvadoreña.</p>
           <div class="footer-social">
             <a href="https://www.facebook.com/moprinsa" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
             <a href="https://wa.me/50377481970" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
@@ -164,7 +183,7 @@
             <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
             <li><a href="../quienes-somos.html"><i class="fas fa-chevron-right"></i> Quiénes Somos</a></li>
             <li><a href="../proyectos.html"><i class="fas fa-chevron-right"></i> Proyectos</a></li>
-            <li><a href="../contacto.html"><i class="fas fa-chevron-right"></i> Contáctanos</a></li>
+            <li><a href="../contacto.html"><i class="fas fa-chevron-right"></i> Contáctenos</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -179,7 +198,7 @@
         </div>
         <div class="footer-col">
           <h4>Contacto</h4>
-          <div class="footer-contact-item"><i class="fas fa-phone"></i><a href="tel:77481970" style="color:inherit">7748 1970</a></div>
+          <div class="footer-contact-item"><i class="fas fa-phone"></i><a href="tel:+50377481970" style="color:inherit">7748 1970</a></div>
           <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/50377481970" target="_blank" rel="noopener" style="color:inherit">+503 7748 1970</a></div>
           <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:mop.ventas2@gmail.com" style="color:inherit">mop.ventas2@gmail.com</a></div>
           <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Ciudad Delgado, San Salvador, El Salvador</span></div>
@@ -193,7 +212,7 @@
   </footer>
 
   <div class="whatsapp-float">
-    <span class="wa-tooltip">¡Escríbenos!</span>
+    <span class="wa-tooltip">¡Escríbanos!</span>
     <a href="https://wa.me/50377481970" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
   </div>
   <script src="../js/main.js"></script>
