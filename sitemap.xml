@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://moprinsa.com/</loc>
+    <loc>https://moprinsa-demo.netlify.app/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/quienes-somos.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/quienes-somos.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/proyectos.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/proyectos.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/contacto.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/contacto.html</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/servicios/industrial.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/servicios/industrial.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/servicios/fabricacion.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/servicios/fabricacion.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/servicios/montaje.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/servicios/montaje.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/servicios/mantenimientos.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/servicios/mantenimientos.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/servicios/comercial.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/servicios/comercial.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/servicios/mobiliario.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/servicios/mobiliario.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://moprinsa.com/servicios/accesorios.html</loc>
+    <loc>https://moprinsa-demo.netlify.app/servicios/accesorios.html</loc>
     <priority>0.7</priority>
   </url>
 </urlset>

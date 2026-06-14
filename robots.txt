@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moprinsa.com/sitemap.xml
+Sitemap: https://moprinsa-demo.netlify.app/sitemap.xml
