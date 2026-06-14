@@ -1,0 +1,19 @@
+# ===== MOPRINSA — archivos que NO deben subir a GitHub =====
+
+# Configuración local del editor / agente (no es parte del sitio)
+.claude/
+.vscode/
+.idea/
+*.code-workspace
+
+# Documento interno de evaluación (no es parte del sitio publicado)
+INFORME-EVALUACION-DEMO.md
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencias y logs (por si en el futuro se agregan)
+node_modules/
+*.log
