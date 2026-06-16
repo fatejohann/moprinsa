@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // El mailto depende de que el usuario tenga un cliente de correo
       // configurado; siempre se muestra la alternativa de WhatsApp.
-      window.location.href = `mailto:mop.ventas2@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:ventas@moprinsa.com?subject=${subject}&body=${body}`;
 
       let status = contactForm.querySelector('.form-status');
       if (!status) {
