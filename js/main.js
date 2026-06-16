@@ -207,6 +207,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* --- WhatsApp flotante: aparece tras pasar el hero --- */
+  const waFloat = document.querySelector('.whatsapp-float');
+  if (waFloat) {
+    let ticking = false;
+    const updateFloat = () => {
+      // Umbral relativo al viewport: ~el alto del hero en la home,
+      // y un poco de scroll en páginas internas más cortas.
+      const threshold = Math.min(window.innerHeight * 0.7, 600);
+      waFloat.classList.toggle('is-visible', window.scrollY > threshold);
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateFloat);
+        ticking = true;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateFloat(); // estado inicial (por si la página carga ya scrolleada)
+  }
+
   /* --- Contact form --- */
   const contactForm = document.querySelector('.contact-form');
   if (contactForm) {
